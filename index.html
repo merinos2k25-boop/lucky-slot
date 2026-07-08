@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>777 Lucky Slot – Casino</title>
+  <meta name="description" content="Classic 777 Lucky Slot casino slot machine game with sound effects and credit system." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Russo+One&family=Orbitron:wght@700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Background casino lights -->
+  <div class="bg-lights">
+    <div class="light-dot" style="--d:0.0s;--x:5%;--y:10%"></div>
+    <div class="light-dot" style="--d:0.3s;--x:15%;--y:80%"></div>
+    <div class="light-dot" style="--d:0.6s;--x:85%;--y:15%"></div>
+    <div class="light-dot" style="--d:0.9s;--x:90%;--y:70%"></div>
+    <div class="light-dot" style="--d:1.2s;--x:50%;--y:5%"></div>
+    <div class="light-dot" style="--d:1.5s;--x:30%;--y:95%"></div>
+    <div class="light-dot" style="--d:0.4s;--x:70%;--y:90%"></div>
+    <div class="light-dot" style="--d:0.8s;--x:2%;--y:50%"></div>
+    <div class="light-dot" style="--d:1.1s;--x:97%;--y:40%"></div>
+  </div>
+
+  <!-- Win overlay -->
+  <div class="win-overlay" id="winOverlay">
+    <div class="win-overlay-inner">
+      <div class="win-title" id="winTitle">🎰 JACKPOT! 🎰</div>
+      <div class="win-amount" id="winAmount">+500</div>
+      <div class="win-coins" id="winCoins"></div>
+    </div>
+  </div>
+
+  <!-- PASSWORD MODAL -->
+  <div class="pwd-modal" id="pwdModal">
+    <div class="pwd-box">
+      <div class="pwd-icon">🔐</div>
+      <h3 class="pwd-title">ŞİFRE GİRİN</h3>
+      <p class="pwd-sub">Kredi eklemek için şifrenizi girin</p>
+      <div class="pwd-dots" id="pwdDots">
+        <span class="dot" id="dot0"></span>
+        <span class="dot" id="dot1"></span>
+        <span class="dot" id="dot2"></span>
+        <span class="dot" id="dot3"></span>
+      </div>
+      <p class="pwd-error" id="pwdError"></p>
+      <div class="pwd-numpad">
+        <button class="numpad-btn" data-n="1">1</button>
+        <button class="numpad-btn" data-n="2">2</button>
+        <button class="numpad-btn" data-n="3">3</button>
+        <button class="numpad-btn" data-n="4">4</button>
+        <button class="numpad-btn" data-n="5">5</button>
+        <button class="numpad-btn" data-n="6">6</button>
+        <button class="numpad-btn" data-n="7">7</button>
+        <button class="numpad-btn" data-n="8">8</button>
+        <button class="numpad-btn" data-n="9">9</button>
+        <button class="numpad-btn clear-btn" id="pwdClear">⌫</button>
+        <button class="numpad-btn" data-n="0">0</button>
+        <button class="numpad-btn cancel-btn" id="pwdCancel">✕</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main machine wrapper -->
+  <div class="machine-wrapper">
+
+    <!-- TOP DISPLAY BAR -->
+    <div class="top-bar">
+      <div class="top-wins-left">
+        <div class="result-row"><span class="r7">7</span><span class="r7">7</span><span class="r7">7</span></div>
+        <div class="result-row"><span class="rbar">🍒</span><span class="rbar">🍒</span><span class="rbar">🍒</span></div>
+        <div class="result-row"><span class="rbar">🍇</span><span class="rbar">🍇</span><span class="rbar">🍇</span></div>
+        <div class="result-row"><span class="rbar">🔔</span><span class="rbar">🔔</span><span class="rbar">🔔</span></div>
+      </div>
+      <div class="top-wins-right">
+        <div class="top-label">WINS</div>
+        <div class="progressive-label">PROGRESSIVE</div>
+        <div class="jackpot-amount" id="jackpotDisplay">2,500</div>
+        <div class="slot-brand">
+          <span class="brand-s">S</span><span class="brand-l">L</span><span class="brand-o">O</span><span class="brand-t">T</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHROME FRAME TOP -->
+    <div class="chrome-top">
+      <div class="chrome-bolt left"></div>
+      <div class="chrome-title">🎰 LUCKY 777 🎰</div>
+      <div class="chrome-bolt right"></div>
+    </div>
+
+    <!-- MAIN MACHINE BODY -->
+    <div class="machine-body">
+
+      <!-- REEL WINDOW -->
+      <div class="reel-window-outer">
+        <div class="reel-window-chrome">
+          <div class="reel-window-inner">
+
+            <div class="payline"></div>
+
+            <div class="reel-container" id="reel1">
+              <div class="reel-strip" id="strip1"></div>
+            </div>
+            <div class="reel-divider"></div>
+            <div class="reel-container" id="reel2">
+              <div class="reel-strip" id="strip2"></div>
+            </div>
+            <div class="reel-divider"></div>
+            <div class="reel-container" id="reel3">
+              <div class="reel-strip" id="strip3"></div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- MACHINE BRANDING -->
+      <div class="brand-panel">
+        <div class="brand-777">777</div>
+        <div class="brand-lucky">✦ LUCKY SLOT ✦</div>
+      </div>
+
+      <!-- CREDIT / BET PANEL -->
+      <div class="info-panel">
+        <div class="info-box">
+          <div class="info-label">KREDİ</div>
+          <div class="info-value" id="creditDisplay">250</div>
+        </div>
+        <div class="info-box bet-box">
+          <div class="info-label">BAHİS</div>
+          <div class="info-value" id="betDisplay">10</div>
+          <div class="bet-btns">
+            <button class="bet-btn" id="betDown">−</button>
+            <button class="bet-btn" id="betUp">+</button>
+          </div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">KAZANÇ</div>
+          <div class="info-value win-val" id="winDisplay">0</div>
+        </div>
+      </div>
+
+      <!-- BUTTONS ROW -->
+      <div class="btn-row">
+        <button class="btn-max-bet" id="maxBet" title="Max Bet">MAX<br>BAHİS</button>
+        <button class="btn-spin" id="spinBtn">
+          <span class="spin-icon">🎰</span>
+          <span class="spin-label">ÇEVİR</span>
+        </button>
+        <button class="btn-add-credit" id="addCredit" title="Add Credits">KREDİ<br>EKLE</button>
+      </div>
+
+      <!-- COIN TRAY AREA -->
+      <div class="coin-tray">
+        <div class="tray-chrome"></div>
+        <div class="coin-slot-label">COIN</div>
+      </div>
+
+    </div><!-- end machine-body -->
+
+    <!-- CHROME FRAME BOTTOM -->
+    <div class="chrome-bottom">
+      <div class="chrome-foot left"></div>
+      <div class="chrome-foot right"></div>
+    </div>
+
+    <!-- COPYRIGHT -->
+    <div class="copyright">
+      © 2024 Hakan Korkmaz tarafından geliştirilmiştir
+    </div>
+
+    <!-- PAY TABLE – inline, makinenin hemen altı -->
+    <div class="inline-paytable">
+      <div class="ipt-header">
+        <span class="ipt-icon">💰</span>
+        <span class="ipt-title">ÖDEME TABLOSU</span>
+        <span class="ipt-icon">💰</span>
+      </div>
+      <table class="ipt-table">
+        <thead>
+          <tr><th>Kombinasyon</th><th>Çarpan</th></tr>
+        </thead>
+        <tbody>
+          <tr class="ipt-jackpot"><td>7️⃣ 7️⃣ 7️⃣</td><td>×100 🏆 JACKPOT</td></tr>
+          <tr><td>🔔 🔔 🔔</td><td>×50</td></tr>
+          <tr><td>🍉 🍉 🍉</td><td>×30</td></tr>
+          <tr><td>🍇 🍇 🍇</td><td>×25</td></tr>
+          <tr><td>🍊 🍊 🍊</td><td>×20</td></tr>
+          <tr><td>🍋 🍋 🍋</td><td>×15</td></tr>
+          <tr><td>🍒 🍒 🍒</td><td>×10</td></tr>
+          <tr><td>⭐ ⭐ ⭐</td><td>×8</td></tr>
+          <tr class="ipt-partial"><td>🍒 🍒 + herhangi</td><td>×3</td></tr>
+          <tr class="ipt-partial"><td>7️⃣ + herhangi</td><td>×2</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div><!-- end machine-wrapper -->
+
+
+
+  <script src="slot.js"></script>
+</body>
+</html>
